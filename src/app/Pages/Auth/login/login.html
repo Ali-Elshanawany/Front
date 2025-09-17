@@ -1,0 +1,33 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="container d-flex align-items-center justify-content-center">
+    <div class="card shadow-sm" style="max-width: 400px; width: 100%;">
+      <div class="card-body p-4">
+        <h5 class="card-title text-center mb-4">Sign in</h5>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input id="email" type="email" class="form-control" formControlName="email" placeholder="name@example.com">
+            <div class="form-text text-danger"
+              *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+              Please enter a valid email.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" type="password" class="form-control" formControlName="password" placeholder="••••••">
+            <div class="form-text text-danger"
+              *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+              Minimum 6 characters.
+            </div>
+          </div>
+          <p #errmsg class="text-danger"></p>
+
+          <button class="btn btn-primary w-100" type="submit" [disabled]="loginForm.invalid">Login</button>
+          <button class="btn btn-secondary w-100 mt-3" type="button" [routerLink]="['/register']" routerLinkActive="router-link-active" >Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

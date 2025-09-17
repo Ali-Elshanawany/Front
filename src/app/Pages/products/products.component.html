@@ -1,0 +1,29 @@
+<section class="py-4">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h4 mb-0">Products</h1>
+      <a routerLink="/home" class="btn btn-outline-secondary btn-sm">Back to Home</a>
+    </div>
+    <div class="row g-3">
+      @for (p of products(); track $index) {
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card h-100 product-card">
+          <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center overflow-hidden">
+  <img *ngIf="getImageSrc(p) as imgSrc" [src]="imgSrc" class="w-100 h-100 object-fit-cover"
+  alt="{{ p.name }}"   />
+            <div *ngIf="!getImageSrc(p)" class="text-muted small">No image</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title h6 mb-1">{{ p.name }}</h5>
+            <p class="card-text text-muted mb-1">Code: {{ p.productCode }}</p>
+            <p class="card-text text-muted mb-1">Category: {{ p.category }}</p>
+            <p class="card-text fw-semibold mb-2">$ {{ p.price | number:'1.2-2' }}</p>
+            <p class="card-text text-muted mb-3">In stock: {{ p.stock }}</p>
+            <button class="btn btn-primary w-100">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
